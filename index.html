@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEB-LIN | Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Paleta de Colores Profesional */
+            --primary-dark: #1e293b; /* Azul Navy Oscuro */
+            --primary-light: #334155;
+            --accent: #f97316;       /* Naranja SEB-LIN Vibrante */
+            --accent-hover: #ea580c;
+            
+            --success: #10b981;      /* Verde Esmeralda */
+            --purple: #8b5cf6;       /* Violeta Moderno */
+            
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 100px;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER PREMIUM --- */
+        header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .brand-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 400;
+            display: block;
+        }
+
+        /* --- NAVIGATION TABS --- */
+        .nav-pills {
+            display: flex;
+            background: rgba(255,255,255,0.1);
+            padding: 5px;
+            border-radius: 12px;
+            gap: 5px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover { color: white; background: rgba(255,255,255,0.05); }
+        .nav-btn.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: var(--shadow-sm);
+            font-weight: 600;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .main-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .view-section { 
+            display: none; 
+            animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- VISTA 1: DIARIO (CHECKLIST MODERN) --- */
+        .date-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-list { max-width: 800px; margin: 0 auto; }
+
+        .task-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            border-left: 6px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .task-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .checkbox-wrapper {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .custom-checkbox {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-checkbox.checked {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .custom-checkbox.checked i { opacity: 1; transform: scale(1); }
+        .custom-checkbox i {
+            color: white;
+            font-size: 14px;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .task-content { flex-grow: 1; }
+        
+        .task-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge { padding: 2px 8px; border-radius: 10px; color: white; font-size: 0.7rem; }
+        .badge.seblin { background: var(--accent); }
+        .badge.job { background: var(--primary-light); }
+        .badge.family { background: var(--success); }
+        .badge.gym { background: var(--purple); }
+
+        .task-text {
+            font-size: 1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* --- VISTA 2: SEMANAL (GRID CARDS) --- */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .day-column {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+        }
+
+        .day-header {
+            padding: 15px;
+            background: var(--primary-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-align: center;
+        }
+        .day-header.weekend { background: var(--accent); }
+
+        .day-content { padding: 15px; }
+
+        .week-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ccc;
+            font-size: 0.9rem;
+        }
+
+        .wc-time { display: block; font-weight: 700; color: var(--text-muted); font-size: 0.75rem; margin-bottom: 4px; }
+        .wc-desc { display: block; color: var(--text-main); white-space: pre-wrap; }
+
+        /* Bordes temáticos */
+        .border-seblin { border-left-color: var(--accent) !important; background: #fff7ed; }
+        .border-job { border-left-color: var(--primary-light) !important; }
+        .border-family { border-left-color: var(--success) !important; background: #ecfdf5; }
+        .border-gym { border-left-color: var(--purple) !important; background: #f5f3ff; }
+
+        /* --- VISTA 3: MENSUAL (KANBAN) --- */
+        .monthly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .month-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow-md);
+            border-top: 5px solid var(--accent);
+        }
+
+        .month-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .goal-list { list-style: none; padding: 0; margin: 0; }
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+        .goal-item:last-child { border-bottom: none; }
+        .goal-check { color: var(--success); }
+
+        /* --- VISTA 4: ANUAL (ROADMAP) --- */
+        .roadmap { position: relative; max-width: 900px; margin: 0 auto; }
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 100px;
+        }
+
+        .roadmap-marker {
+            position: absolute;
+            left: 36px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow-md);
+            z-index: 2;
+        }
+
+        .roadmap-content {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .roadmap-q {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .roadmap-title { font-size: 1.1rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 10px; }
+
+        /* --- FAB BUTTON --- */
+        .fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 64px;
+            height: 64px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+        }
+        .fab:hover { transform: scale(1.1) rotate(90deg); background: var(--accent-hover); }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .header-inner { justify-content: center; text-align: center; }
+            .nav-pills { width: 100%; justify-content: space-between; overflow-x: auto; }
+            .roadmap::before { left: 20px; }
+            .roadmap-marker { left: 6px; }
+            .roadmap-item { padding-left: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="brand-text">
+                <h1>SEB-LIN GLOBAL</h1>
+                <span>Learning & Innovation</span>
+            </div>
+        </div>
+        <nav class="nav-pills">
+            <button class="nav-btn active" onclick="switchView('daily', this)">Diario</button>
+            <button class="nav-btn" onclick="switchView('weekly', this)">Semanal</button>
+            <button class="nav-btn" onclick="switchView('monthly', this)">Mensual</button>
+            <button class="nav-btn" onclick="switchView('annual', this)">Anual</button>
+        </nav>
+    </div>
+</header>
+
+<div class="main-container">
+
+    <div id="daily" class="view-section active">
+        <div class="date-header">
+            <i class="far fa-calendar-alt"></i> <span id="current-date">Cargando fecha...</span>
+        </div>
+        <div id="daily-list" class="task-list">
+            </div>
+        <p style="text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.9rem;">
+            <i class="fas fa-save"></i> Progreso guardado automáticamente.
+        </p>
+    </div>
+
+    <div id="weekly" class="view-section">
+        <div class="week-grid">
+            <div class="day-column">
+                <div class="day-header">Lunes</div>
+                <div class="day-content" id="col-mon"></div>
+            </div>
+            <div class="day-column">
+                <div class="day-header">Martes</div>
+                <div class="day-content" id="col-tue"></div>
+            </div>
+            <div class="day-column">
+                <div class="day-header">Miércoles</div>
+                <div class="day-content" id="col-wed"></div>
+            </div>
+            <div class="day-column">
+                <div class="day-header">Jueves</div>
+                <div class="day-content" id="col-thu"></div>
+            </div>
+            <div class="day-column">
+                <div class="day-header">Viernes</div>
+                <div class="day-content" id="col-fri"></div>
+            </div>
+            <div class="day-column">
+                <div class="day-header weekend">Sábado</div>
+                <div class="day-content" id="col-sat"></div>
+            </div>
+            <div class="day-column">
+                <div class="day-header weekend">Domingo</div>
+                <div class="day-content" id="col-sun"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="monthly" class="view-section">
+        <div class="monthly-grid">
+            <div class="month-card">
+                <div class="month-title"><i class="fas fa-hammer"></i> Semana 1: Infraestructura</div>
+                <ul class="goal-list">
+                    <li class="goal-item"><i class="fas fa-check-circle goal-check"></i> Definir nombre y logo</li>
+                    <li class="goal-item"><i class="fas fa-check-circle goal-check"></i> Abrir Página de Facebook</li>
+                    <li class="goal-item"><i class="fas fa-check-circle goal-check"></i> Instalar Moodle/Web</li>
+                </ul>
+            </div>
+            <div class="month-card">
+                <div class="month-title"><i class="fas fa-video"></i> Semana 2: Producción</div>
+                <ul class="goal-list">
+                    <li class="goal-item"><i class="far fa-circle"></i> Grabar Módulo 1 (Sábados)</li>
+                    <li class="goal-item"><i class="far fa-circle"></i> Editar materiales PDF</li>
+                    <li class="goal-item"><i class="far fa-circle"></i> Subir contenido a la web</li>
+                </ul>
+            </div>
+            <div class="month-card">
+                <div class="month-title"><i class="fas fa-rocket"></i> Semana 3: Lanzamiento</div>
+                <ul class="goal-list">
+                    <li class="goal-item"><i class="far fa-circle"></i> Crear Grupo WhatsApp</li>
+                    <li class="goal-item"><i class="far fa-circle"></i> Campaña orgánica (difusión)</li>
+                    <li class="goal-item"><i class="far fa-circle"></i> Preparar Webinar en vivo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="annual" class="view-section">
+        <div class="roadmap">
+            <div class="roadmap-item">
+                <div class="roadmap-marker"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-q">Trimestre 1</div>
+                    <div class="roadmap-title">Lanzamiento y Validación</div>
+                    <p style="color:#64748b; font-size:0.95rem;">Lograr los primeros 10 alumnos pagados. Validar que el sistema de certificación automático funciona sin errores.</p>
+                </div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-marker"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-q">Trimestre 2</div>
+                    <div class="roadmap-title">Crecimiento y Publicidad</div>
+                    <p style="color:#64748b; font-size:0.95rem;">Lanzar el segundo curso técnico. Empezar a invertir presupuesto real en Facebook Ads (Ads Manager) para escalar ventas.</p>
+                </div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-marker"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-q">Trimestre 3</div>
+                    <div class="roadmap-title">Expansión Institucional</div>
+                    <p style="color:#64748b; font-size:0.95rem;">Buscar convenios formales con la Universidad o Colegios de Ingenieros para obtener avales físicos.</p>
+                </div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-marker"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-q">Trimestre 4</div>
+                    <div class="roadmap-title">Consolidación de Equipo</div>
+                    <p style="color:#64748b; font-size:0.95rem;">Contratar un asistente virtual medio tiempo para que maneje el WhatsApp y la facturación.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="fab" onclick="addTask()" title="Añadir Tarea Rápida">
+    <i class="fas fa-plus"></i>
+</div>
+
+<script>
+    // --- LÓGICA DEL SISTEMA --- //
+    const STORAGE_KEY = 'seblin_ultimate_v5';
+
+    // HORARIOS FIJOS
+    const schedules = {
+        weekday: [
+            { time: "06:00", text: "Familia: Desayuno sin celular y alistar al niño", type: "family" },
+            { time: "08:30", text: "TRABAJO: Universidad (Turno Mañana)", type: "job" },
+            { time: "12:30", text: "Almuerzo y Descanso", type: "family" },
+            { time: "14:00", text: "SEB-LIN: Operativo Rápido (Revisión)", type: "seblin" },
+            { time: "15:00", text: "TRABAJO: Universidad (Turno Tarde)", type: "job" },
+            { time: "19:15", text: "GYM: Salud Mental y Física", type: "gym" },
+            { time: "20:45", text: "Familia: Cena y rutina de dormir", type: "family" },
+            { time: "21:30", text: "SEB-LIN: TRABAJO PROFUNDO 🚀\n(Creación de contenido)", type: "seblin" },
+            { time: "23:00", text: "Descanso", type: "family" }
+        ],
+        saturday: [
+            { time: "08:30", text: "TRABAJO: Universidad", type: "job" },
+            { time: "13:00", text: "Almuerzo Familiar", type: "family" },
+            { time: "14:30", text: "SEB-LIN: BLOQUE DE PRODUCCIÓN\n(Grabar 3 horas intensivas)", type: "seblin" },
+            { time: "18:00", text: "Tarde/Noche Libre Familiar", type: "family" }
+        ],
+        sunday: [
+            { time: "AM", text: "Mañana 100% Familiar", type: "family" },
+            { time: "20:00", text: "SEB-LIN: Planificación Semanal", type: "seblin" }
+        ]
+    };
+
+    let dailyTasks = [];
+    const todayKey = new Date().toISOString().split('T')[0];
+
+    // INICIALIZACIÓN
+    function init() {
+        // Poner fecha bonita
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = 
+            new Date().toLocaleDateString('es-BO', dateOptions).charAt(0).toUpperCase() + 
+            new Date().toLocaleDateString('es-BO', dateOptions).slice(1);
+
+        loadData();
+        renderDaily();
+        renderWeekly();
+    }
+
+    // CARGA DE DATOS
+    function loadData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const data = stored ? JSON.parse(stored) : {};
+
+        if (data[todayKey]) {
+            dailyTasks = data[todayKey];
+        } else {
+            // Nuevo día -> Cargar plantilla
+            const day = new Date().getDay();
+            let template = [];
+            if(day === 0) template = schedules.sunday;
+            else if(day === 6) template = schedules.saturday;
+            else template = schedules.weekday;
+
+            // Clon deep copy
+            dailyTasks = template.map(t => ({...t, id: Math.random(), done: false}));
+            saveData();
+        }
+    }
+
+    function saveData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const data = stored ? JSON.parse(stored) : {};
+        data[todayKey] = dailyTasks;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    // RENDERIZADO VISUAL
+    function renderDaily() {
+        const container = document.getElementById('daily-list');
+        container.innerHTML = '';
+
+        dailyTasks.forEach(task => {
+            const el = document.createElement('div');
+            // Aplicar borde de color según tipo
+            let borderColor = 'transparent';
+            if(task.type === 'seblin') borderColor = 'var(--accent)';
+            if(task.type === 'job') borderColor = 'var(--primary-light)';
+            if(task.type === 'family') borderColor = 'var(--success)';
+            if(task.type === 'gym') borderColor = 'var(--purple)';
+
+            el.className = `task-item ${task.done ? 'completed' : ''}`;
+            el.style.borderLeftColor = borderColor;
+            
+            el.innerHTML = `
+                <div class="checkbox-wrapper">
+                    <div class="custom-checkbox ${task.done ? 'checked' : ''}" onclick="toggleTask('${task.id}')">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <div class="task-content">
+                    <div class="task-meta" style="color:${borderColor === 'transparent' ? '#999' : borderColor}">
+                        ${task.time} <span style="opacity:0.5; margin:0 5px;">•</span> ${task.type.toUpperCase()}
+                    </div>
+                    <div class="task-text">${task.text}</div>
+                </div>
+            `;
+            container.appendChild(el);
+        });
+    }
+
+    function renderWeekly() {
+        // Función auxiliar para crear tarjetas
+        const createCard = (t) => {
+            let cssClass = 'border-job';
+            if(t.type === 'seblin') cssClass = 'border-seblin';
+            if(t.type === 'family') cssClass = 'border-family';
+            if(t.type === 'gym') cssClass = 'border-gym';
+            
+            return `
+            <div class="week-card ${cssClass}">
+                <span class="wc-time">${t.time}</span>
+                <span class="wc-desc">${t.text}</span>
+            </div>`;
+        };
+
+        // Rellenar columnas
+        ['mon','tue','wed','thu','fri'].forEach(id => {
+            document.getElementById('col-' + id).innerHTML = schedules.weekday.map(createCard).join('');
+        });
+        document.getElementById('col-sat').innerHTML = schedules.saturday.map(createCard).join('');
+        document.getElementById('col-sun').innerHTML = schedules.sunday.map(createCard).join('');
+    }
+
+    // ACCIONES
+    function toggleTask(id) {
+        const t = dailyTasks.find(x => x.id == id);
+        if(t) {
+            t.done = !t.done;
+            saveData();
+            renderDaily();
+        }
+    }
+
+    function addTask() {
+        const txt = prompt("📝 Nueva actividad para hoy:");
+        if(txt) {
+            dailyTasks.push({
+                id: Math.random(),
+                time: "Extra",
+                text: txt,
+                type: "seblin",
+                done: false
+            });
+            saveData();
+            renderDaily();
+        }
+    }
+
+    function switchView(viewName, btn) {
+        // Ocultar todas
+        document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+        // Mostrar seleccionada
+        document.getElementById(viewName).classList.add('active');
+        
+        // Botones
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // Arrancar
+    init();
+
+</script>
+</body>
+</html>
